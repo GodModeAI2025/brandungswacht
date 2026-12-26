@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/brandungswacht/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Auf der Bohrplattform brennt noch das Arbeitslicht. Im ersten Blitz reckt sich der Leuchtturm aus dem Wasser. Schieß seine sechs Fenster ein, bevor er das Deck zerlegt.
 
 ## Start und Steuerung

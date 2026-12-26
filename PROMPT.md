@@ -75,3 +75,33 @@ Three.js prüft über Raycaster und sechs Kugeln an den bewegten Fensterrahmen, 
 Der Test läuft und sprintet, zielt, übersteht die erste Welle und schießt alle sechs Fenster ein. Ein zweiter Lauf trifft mit der Maus ohne Hilfe, bleibt ungesichert und endet genau in Schritt 3600. Ein dritter übersteht zwei Wellen und verliert durch die Schläge auf die Plattform. Im Blitz steht der Turm auf, hebt die steinerne Faust und schwenkt sein Licht über das Deck. Zwei Aufnahmen halten die Bewegung fest. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Die Kamera bleibt dem Turm zugewandt. Der Strom aus Regen und Blitzen kann empfindliche Personen stören. Die Trefferprüfung nutzt den Zeitpunkt des Schusses, die Leuchtkugel zeigt die Flugbahn danach.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Bringe vom Deck aus alle sechs Fenster des Leuchtturms zum Erlöschen. Überstehe die Welle am gelben Griff. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+WASD – Gehen · Maus / Pfeile – Zielen · J / Klick – Feuern · Q halten – Zielhilfe · E halten – Am gelben Griff festhalten · Umschalt – Rennen
+
+Links laufen, rechts auf ein Fenster tippen. Vor der Welle am gelben Griff „Halt“ halten.
+
+### Was sich im Spiel gezeigt hat
+
+Für den Griff muss die Hand frei bleiben. Der Hinweis zum Festhalten steht deshalb bei der Bewegungshilfe, der Zustand „Bereit“ auf einem dunklen Grund.
+
+Auf den nassen Deckplatten fängt die Kante das Arbeitslicht. Ein kalter Saum hebt die bewegte Wasseroberfläche von der Plattform ab.
+
+### Wiederholbare Prüfung
+
+Beim Erwachen das Ziel erfassen, vor der Welle festhalten und danach wieder feuern. Beim Loslassen muss sich die Figur sofort bewegen lassen.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 4 von 12, Spielschritt 104 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Brandungswacht vor der Änderung](bilder/steuerung-vorher.jpg) | ![Brandungswacht nach der Änderung](bilder/steuerung-nachher.jpg) |

@@ -41,7 +41,8 @@ function water(){
       float chop=texture2D(churn,drift).r+.47*texture2D(churn,drift*4.3).r;
       float spark=pow(max(0.,dot(refl,normalize(vec3(-.2,.7,-.35)))),8.)*.31;
       vec3 col=vec3(.004,.012,.021)+vec3(.106,.21,.37)*(spark+.045*chop+bright*.29);
-      col+=vec3(.012,.098,.157)*foam;
+      float rim=pow(1.-abs(dot(aim,norm)),3.);
+      col+=vec3(.019,.12,.17)*foam+vec3(.041,.107,.166)*rim*(.6+chop);
       col+=vec3(.56,.74,.92)*smoothstep(.67,1.24,foam*.81+chop*.69);
       gl_FragColor=vec4(mix(col,vec3(.074,.131,.205),smoothstep(32.,118.,length(pos-cameraPosition))),1.);
       #include <tonemapping_fragment>
@@ -71,7 +72,8 @@ function wet(){
       float warn=(1.-smoothstep(.19,.21,abs(v.z+6.6)))*step(.5,fract((v.x+v.z)*.92));
       vec3 color=mix(vec3(.029,.044,.061),vec3(.42,.242,.051),max(warn,line))*tile;
       color*=.67+wet*.38+bright*1.4;
-      color+=lit*(.213+.19*wet)*tile;
+      color+=lit*(.164+.32*wet)*tile;
+      color+=vec3(.12,.15,.18)*smoothstep(.474,.493,edge.y)*tile;
       gl_FragColor=vec4(color,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -338,7 +340,7 @@ function flareGun(){
 function setup(){
   stats(['shell','Plattform'],['broken','Fenster'],['tide','Welle'],['hold','Griff']);
   lights=world({top:'#071222',ground:'#0f172b',horizon:'#51627c',ambient:'#c1dfff',light:'#addbff',
-    sun:[-28,31,16],shadow:35,map:1024,density:.0121,fog:'#1c3852',hemi:1.04,reflect:.84,power:1.88,glow:0,far:240,exposure:1.09,skyPaint(c,w,h){stormSky(c,w,h);c.fillStyle="#0a31485c";c.fillRect(0,0,w,h)}});
+    sun:[-28,31,16],shadow:35,map:1024,density:.0121,fog:'#1c3852',hemi:1.17,reflect:.9,power:2.08,glow:0,far:240,exposure:1.09,skyPaint(c,w,h){stormSky(c,w,h);c.fillStyle="#0a31485c";c.fillRect(0,0,w,h)}});
   lights.follow(0,5,-12);
   lightning(31,60,-54);lightning(-16,55,-61);
   for(const [x,z] of [[-43,-52],[37,-47],[62,-76]]){
@@ -634,7 +636,7 @@ function overlay(c,w,h){
 run({id:'brandungswacht',duo,title:'Brandungs\nwacht',over:'Plattform 08   /   Nachtschicht',start:'An Deck',
   text:'Der Leuchtturm hebt den Arm. Schieß seine sechs Fenster ein, bevor er die Plattform zertrümmert.',
   aside:'Alle 60 Sekunden rollt eine Welle übers Deck. Halte dich mit E an einem gelben Griff fest.',
-  keys:'WASD   Gehen      ⇧   Rennen      Maus / Pfeile   Zielen      Q   Zielhilfe      J / Klick   Feuer      E   Halt',
-  phone:'Links laufen, rechts zielen und feuern. Vor der Welle am gelben Griff Halt drücken.',
+  controls:[['WASD','Gehen'],['Maus / Pfeile','Zielen'],['J / Klick','Feuern'],['Q halten','Zielhilfe'],['E halten','Am gelben Griff festhalten'],['Umschalt','Rennen']],
+  phone:'Links laufen, rechts auf ein Fenster tippen. Vor der Welle am gelben Griff „Halt“ halten.',
   actions:[['KeyE','Halt','E'],['KeyQ','Zielhilfe','Q'],['KeyJ','Feuer','J']],
   mouseKey:'KeyJ',setup,reset,tick,draw,overlay,render});
